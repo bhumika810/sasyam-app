@@ -1,95 +1,299 @@
-# SASYAM – Smart Agriculture Advisory System (prototype)
 
-English and Hindi. Seven modules: Dashboard, Weather, Crop Advisor, Disease Detection,
-Farm Assistant (chatbot), Field Management, Analytics.
+# 🌱 SASYAM — AI-Powered Smart Agriculture Advisory System
 
-## 1. Set up on your laptop (Windows, macOS or Linux)
+## 🚀 Live Application
 
-You need Python 3.10 or newer.
+Try the deployed SASYAM application here:
+
+**[Open SASYAM – AI-Powered Smart Agriculture Advisory System](https://sasyam-app.streamlit.app/)**
+
+
+<p align="center">
+  <strong>Smart Farming • Machine Learning • Weather Intelligence • Digital Agriculture</strong>
+</p>
+
+<p align="center">
+  An integrated agricultural advisory platform designed to help farmers make more informed decisions through data-driven insights and an accessible multilingual interface.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white" alt="Python"/>
+  <img src="https://img.shields.io/badge/Framework-Streamlit-red?logo=streamlit&logoColor=white" alt="Streamlit"/>
+  <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--learn-orange?logo=scikitlearn&logoColor=white" alt="Scikit-learn"/>
+  <img src="https://img.shields.io/badge/Language-English%20%7C%20Hindi-green" alt="Languages"/>
+  <img src="https://img.shields.io/badge/Project-Academic%20Prototype-purple" alt="Project"/>
+</p>
+
+---
+
+## 📌 Overview
+
+**SASYAM** is an AI-powered Smart Agriculture Advisory System developed by **Team TetraBytes** at Noida International University.
+
+The project aims to bring essential agricultural support features into one web-based platform. It combines crop recommendation, weather information, environmental monitoring, farm management, analytics, and a multilingual farm assistant.
+
+The goal is to make agricultural information easier to access and understand, particularly for farmers who need practical guidance without using complicated software.
+
+SASYAM is being developed as a modular prototype using Python and Streamlit, with machine learning and external data services supporting selected features.
+
+## 🎯 Problem Statement
+
+Farmers often make important decisions about crop selection, irrigation, and farm management using fragmented information or traditional methods.
+
+A lack of accessible, timely, and understandable agricultural information can lead to:
+
+- Selection of crops unsuitable for local conditions.
+- Inefficient use of water and other resources.
+- Difficulty accessing weather-related information.
+- Delayed awareness of potential crop health issues.
+- Limited access to digital agricultural guidance in local languages.
+
+SASYAM aims to address these challenges through a single, user-friendly digital platform.
+
+## ✨ Key Features
+
+The application is organized into seven modules:
+
+| Module | Description |
+|---|---|
+| 📊 Dashboard | Displays environmental parameters such as soil moisture, temperature, humidity, and pH using prototype sensor readings. |
+| 🌦️ Weather Intelligence | Retrieves weather information for a selected location through the OpenWeatherMap API. |
+| 🌾 Crop Advisor | Uses a Decision Tree-based machine learning pipeline to recommend suitable crops based on agricultural input parameters. |
+| 🍃 Disease Detection | Includes the image-upload interface and validation workflow; trained disease-model integration is a future development task. |
+| 💬 Farm Assistant | Provides predefined agricultural guidance in English and Hindi for supported topics. |
+| 🚜 Field Management | Allows users to add and view farm details during the current application session. |
+| 📈 Analytics Dashboard | Presents statistical summaries and visualizations of available environmental readings. |
+
+## 🧠 Machine Learning Approach
+
+### Crop Recommendation
+
+The Crop Advisor uses a **Decision Tree Classifier** implemented with Scikit-learn.
+
+The model is designed to use agricultural parameters to identify suitable crop categories.
+
+**Key components:**
+- Crop recommendation dataset.
+- Data preparation and preprocessing.
+- Model training through `train_crop_model.py`.
+- Prediction logic and recommendation output.
+- Model report generation.
+
+The crop model needs to be trained locally using the dataset before its predictions can be used in the application.
+
+### Disease Detection
+
+The project includes a disease-detection module concept based on leaf image analysis.
+
+The current repository includes image preparation and model-training scripts, but the README does not yet confirm an available, trained model integrated into the running application. Completing and validating this component remains part of the development roadmap.
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Frontend / Web Framework | Streamlit |
+| Data Processing | Pandas, NumPy |
+| Machine Learning | Scikit-learn |
+| Image Processing | OpenCV, Pillow |
+| Deep Learning Development | TensorFlow |
+| Weather Integration | OpenWeatherMap API |
+| Data Visualization | Streamlit charts |
+| Version Control | Git & GitHub |
+
+## 📂 Project Structure
+
+```text
+sasyam-app/
+│
+├── app.py
+├── logic.py
+├── i18n.py
+├── knowledge_base.py
+│
+├── data/
+│   └── raw/
+│
+├── models/
+│
+├── fetch_datasets.py
+├── prepare_plantvillage.py
+├── train_crop_model.py
+├── train_disease_model.py
+│
+├── test_logic.py
+├── DATASETS.md
+│
+├── requirements.txt
+├── requirements-train.txt
+└── README.md
+```
+
+## ⚙️ Installation and Setup
+
+Follow these steps to run SASYAM locally.
+
+### 1. Clone the repository
 
 ```bash
-# go into the project folder
-cd sasyam_prototype
+git clone https://github.com/KhushiGupta13/sasyam-app.git
+cd sasyam-app
+```
 
-# create and activate a virtual environment
+### 2. Create a virtual environment
+
+```bash
 python -m venv .venv
-# Windows (PowerShell):   .venv\Scripts\Activate.ps1
-# Windows (Command Prompt): .venv\Scripts\activate.bat
-# macOS / Linux:          source .venv/bin/activate
+```
 
+Activate it:
+
+**Windows**
+```bash
+.venv\Scripts\activate
+```
+
+**macOS / Linux**
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-## 2. Get the real crop dataset (Kaggle)
+### 4. Prepare the crop recommendation dataset
 
-The app shows a message on the Crop Advisor screen until the model is trained.
+The Crop Advisor uses the Crop Recommendation Dataset.
 
-1. Create a free account at kaggle.com.
-2. Go to Settings > API > "Create New Token". This downloads `kaggle.json`.
-3. Put that file in your user folder:
-   - Windows: `C:\Users\<you>\.kaggle\kaggle.json`
-   - macOS / Linux: `~/.kaggle/kaggle.json`
-4. Run:
+Configure your Kaggle API credentials and run:
 
 ```bash
-python fetch_datasets.py        # downloads data/raw/Crop_recommendation.csv
-python train_crop_model.py      # trains the model and writes models/crop_model_report.json
+python fetch_datasets.py
+python train_crop_model.py
 ```
 
-If the automatic download does not work, download the dataset by hand from
-https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset,
-unzip it, and place the CSV at `data/raw/Crop_recommendation.csv`. Then run
-`python train_crop_model.py` again.
+Alternatively, download the dataset manually and place `Crop_recommendation.csv` inside:
 
-## 3. Optional: OpenWeatherMap key (for live weather)
+```text
+data/raw/
+```
 
-1. Create a free key at openweathermap.org.
-2. Copy `.env.example` to `.env` and paste your key:
-   `OPENWEATHER_API_KEY=your_key_here`
+Dataset source:
 
-Without a key, the Weather screen shows a clear message and the rest of the app still works.
+https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset
 
-## 4. Run the app
+### 5. Configure weather API
+
+Create an API key through OpenWeatherMap.
+
+Configure the environment variable:
+
+```env
+OPENWEATHER_API_KEY=your_api_key_here
+```
+
+Keep API keys private. Do not upload your `.env` file or credentials to GitHub.
+
+### 6. Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-Your browser opens at http://localhost:8501. Use the language switch at the top of the menu to
-change between English and हिन्दी.
+Open the local URL displayed in your terminal to access the application.
 
-## 5. Run the tests (optional)
+## 🧪 Testing
+
+The repository includes a test file for checking the application logic.
+
+Run:
 
 ```bash
 python test_logic.py
 ```
 
-The tests use generated data, so they run without the Kaggle file.
+The tests use generated data and can run without downloading the crop dataset.
 
-## What is real and what is simulated
+## 📚 Datasets and Data Sources
 
-| Part | Source |
+| Dataset / Source | Purpose |
 |---|---|
-| Crop Advisor | Real: Kaggle Crop Recommendation Dataset, decision tree trained by `train_crop_model.py` |
-| Weather | Live OpenWeatherMap data, needs your key |
-| Dashboard and Analytics | Simulated sensor readings (no physical sensors in this prototype) |
-| Disease Detection | Upload checks only. No trained disease model is included yet |
-| Farm Assistant | Written answers in English and Hindi, three topics |
-| Field Management | Entered by the user, kept for the current session |
+| Crop Recommendation Dataset | Training the crop recommendation model |
+| PlantVillage Dataset | Reference dataset for the planned plant disease detection workflow |
+| OpenWeatherMap API | Retrieving weather information |
+| Simulated Sensor Readings | Demonstrating environmental monitoring and analytics |
 
-## Files
+For additional dataset details, refer to [`DATASETS.md`](DATASETS.md).
 
-- `app.py` – the Streamlit interface
-- `logic.py` – rules and models (crop prediction, weather, checks, assistant, analytics)
-- `i18n.py` – English and Hindi text
-- `fetch_datasets.py` – downloads the Kaggle dataset
-- `train_crop_model.py` – trains and saves the crop model and its report
-- `test_logic.py` – automated tests
-- `DATASETS.md` – dataset sources and how to answer questions about them
-- `requirements.txt`, `.env.example`
+## 🏗️ System Architecture
 
-## Troubleshooting
+SASYAM follows a modular architecture with three main layers:
 
-- **"streamlit is not recognized"**: activate the virtual environment first (step 1).
-- **Crop Advisor shows "not trained yet"**: run steps 2 and 4 of the dataset section, then refresh the page.
-- **Weather shows "rejected key"**: check the key in `.env` and restart the app.
+1. **Presentation Layer:** Streamlit interface through which users interact with the system.
+2. **Business Logic Layer:** Python functions for crop recommendations, weather processing, application logic, and analytics.
+3. **Data Layer:** Dataset files, model artifacts, session-based application data, and configuration.
+
+This modular design makes it easier to maintain individual components and extend the application over time.
+
+## 👩‍💻 Team TetraBytes
+
+Developed as a collaborative academic project at **Noida International University**.
+
+| Team Member | Responsibility |
+|---|---|
+| Bhumika Giri | Frontend development and UI design |
+| Khushi Gupta | Backend development and machine learning integration |
+| Dipika Gupta | Database design and data organization |
+| Arti Kumari | Testing and technical documentation |
+
+### My Contribution — Khushi Gupta
+
+I worked primarily on the backend development and machine learning integration of SASYAM.
+
+My contributions include:
+
+- Working on the backend application logic and recommendation pipeline.
+- Developing the crop recommendation workflow using a Decision Tree-based approach.
+- Working with agricultural datasets for machine learning.
+- Integrating backend components with the Streamlit application.
+- Working on the integration of weather and other application modules.
+
+## 🚧 Current Limitations
+
+SASYAM is an academic prototype and has limitations that are important to acknowledge:
+
+- Environmental readings are simulated; physical IoT sensors are not connected.
+- The crop recommendation model requires local dataset preparation and training.
+- A trained disease detection model is not yet confirmed as integrated into the current application.
+- Weather functionality requires a valid OpenWeatherMap API key.
+- Field records are maintained within the current application session.
+- Agricultural recommendations require further validation under real farming conditions.
+
+## 🚀 Future Enhancements
+
+Planned improvements include:
+
+- Integration of physical IoT sensors for real-time field monitoring.
+- Completion and validation of the plant disease detection model.
+- Persistent database integration for farm and user records.
+- Expansion of multilingual support to additional Indian languages.
+- Improved mobile responsiveness and user experience.
+- Cloud deployment and secure user authentication.
+- Field testing and feedback from farmers and agricultural experts.
+
+## 🌍 Vision
+
+Our vision is to make agricultural technology more accessible by combining machine learning, environmental information, and user-friendly digital tools.
+
+SASYAM represents an effort to connect software engineering with real-world agricultural challenges and explore how intelligent systems can support more informed farming decisions.
+
+---
+
+<p align="center">
+  <strong>🌱 SASYAM — Growing Smarter, Farming Better.</strong>
+  <br/>
+  Developed with ❤️ by Team TetraBytes
+</p>
