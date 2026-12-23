@@ -1,6 +1,13 @@
 
 # 🌱 SASYAM — AI-Powered Smart Agriculture Advisory System
 
+## 🚀 Live Application
+
+Try the deployed SASYAM application here:
+
+**[Open SASYAM – AI-Powered Smart Agriculture Advisory System](https://sasyam-app.streamlit.app/)**
+
+
 <p align="center">
   <strong>Smart Farming • Machine Learning • Weather Intelligence • Digital Agriculture</strong>
 </p>
